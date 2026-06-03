@@ -23,6 +23,49 @@
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:9999;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.5);text-decoration:none}
 .wa-float svg{width:32px;height:32px;fill:#fff}
 .wa-float:hover{transform:scale(1.07);transition:transform .2s}
+
+/* ---- Contacto: form + mapa rediseño ---- */
+.gamar-contact-section{padding:70px 0 40px}
+.gamar-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1180px;margin:0 auto;padding:0 20px}
+.gamar-card{background:#fff;border-radius:8px;box-shadow:0 14px 40px rgba(35,31,32,.10);overflow:hidden}
+.gamar-card-form{padding:42px 38px}
+.gamar-card-form h2{font-family:"Libre Baskerville",serif;color:#231f20;font-size:1.9rem;margin:0 0 8px;letter-spacing:.3px}
+.gamar-card-form .lead{color:#727272;font-size:.98rem;margin:0 0 28px;line-height:1.6}
+.gamar-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gamar-form-field{margin-bottom:16px}
+.gamar-form-field label{display:block;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.8px;font-size:.78rem;color:#231f20;margin-bottom:6px;font-weight:600}
+.gamar-form-field label .req{color:#ea8200}
+.gamar-form-field input,.gamar-form-field textarea{width:100%;padding:13px 15px;border:1px solid #e7e1d4;border-radius:6px;font-family:"Open Sans",sans-serif;font-size:.95rem;color:#231f20;background:#fbf7ee;transition:border-color .2s,background .2s;box-sizing:border-box}
+.gamar-form-field input:focus,.gamar-form-field textarea:focus{outline:none;border-color:#fec321;background:#fff}
+.gamar-form-field textarea{min-height:140px;resize:vertical}
+.gamar-form-submit{margin-top:8px}
+.gamar-form-submit button{width:100%;padding:15px 28px;background:#fec321;color:#231f20;border:0;border-radius:6px;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
+.gamar-form-submit button:hover{background:#231f20;color:#fec321;transform:translateY(-1px)}
+.gamar-form-note{font-size:.82rem;color:#a0a0a0;margin:12px 0 0;text-align:center}
+.gamar-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.gamar-map-card{display:flex;flex-direction:column}
+.gamar-map-wrap{position:relative;width:100%;height:360px;overflow:hidden}
+.gamar-map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:contrast(1.02) saturate(.85)}
+.gamar-map-info{padding:28px 32px}
+.gamar-map-info h3{font-family:"Libre Baskerville",serif;font-size:1.3rem;color:#231f20;margin:0 0 14px}
+.gamar-map-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.gamar-map-row:last-child{margin-bottom:0}
+.gamar-map-icon{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:#fff3d3;color:#ea8200;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.gamar-map-text{flex:1;font-family:"Open Sans",sans-serif;font-size:.93rem;color:#413e3f;line-height:1.55}
+.gamar-map-text strong{display:block;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.7px;font-size:.78rem;color:#231f20;margin-bottom:2px}
+.gamar-map-text a{color:#413e3f;text-decoration:none;transition:color .2s}
+.gamar-map-text a:hover{color:#ea8200}
+.gamar-map-cta{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 22px;background:#25d366;color:#fff;border-radius:30px;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-size:.82rem;text-decoration:none;transition:background .2s}
+.gamar-map-cta:hover{background:#128c7e;color:#fff}
+
+@media (max-width:880px){
+  .gamar-contact-grid{grid-template-columns:1fr;gap:28px}
+  .gamar-form-row{grid-template-columns:1fr}
+  .gamar-card-form{padding:34px 26px}
+  .gamar-map-wrap{height:300px}
+  .gamar-map-info{padding:24px 26px}
+}
 </style>
 </head>
 
@@ -143,97 +186,97 @@
                 <div class="content">
                     <article class="post_item post_item_single post_featured_default post_format_standard page type-page hentry">
                         <section class="post_content">
-                            <div data-vc-full-width="true" data-vc-full-width-init="false" data-vc-stretch-content="true" class="vc_row wpb_row vc_row-fluid vc_row-no-padding">
-                                <div class="wpb_column vc_column_container vc_col-sm-12">
-                                    <div class="vc_column-inner ">
-                                        <div class="wpb_wrapper">
-                                            <div id="sc_googlemap_571_wrap" class="sc_googlemap_wrap">
-                                                <div id="sc_googlemap_571" class="sc_googlemap" data-zoom="16" data-style="greyscale">
-                                                    <div id="sc_googlemap_571_1" class="sc_googlemap_marker" data-title="" data-description="" data-address="Calle 11 A # 42B-60, Bogotá, Colombia" data-latlng="" data-point="images/google_marker.png"></div>
+                            <section class="gamar-contact-section">
+                                <div class="gamar-contact-grid">
+
+                                    <!-- FORMULARIO -->
+                                    <div class="gamar-card gamar-card-form">
+                                        <h2>Envíanos un mensaje</h2>
+                                        <p class="lead">¿Tienes una consulta, pedido o PQRS? Completa el formulario y nuestro equipo te responderá dentro del horario de atención.</p>
+                                        <form id="sc_form_282_form" method="POST" action="enviar.php">
+                                            <div class="gamar-hp" aria-hidden="true">
+                                                <label for="empresa">No llenar</label>
+                                                <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off">
+                                            </div>
+                                            <div class="gamar-form-row">
+                                                <div class="gamar-form-field">
+                                                    <label for="sc_form_nombres">Nombres <span class="req">*</span></label>
+                                                    <input id="sc_form_nombres" type="text" name="nombres" placeholder="Ej. María" required>
                                                 </div>
-                                                <div class="sc_googlemap_content">
-                                                    <div id="sc_form_282_wrap" class="sc_form_wrap">
-                                                        <div id="sc_form_282" class="sc_form sc_form_style_form_1">
-                                                            <h2 class="sc_form_title sc_item_title sc_item_title_without_descr">Envíanos un mensaje</h2>
-                                                            <form id="sc_form_282_form" class="sc_input_hover_default" data-formtype="form_1" method="POST" action="enviar.php">
-                                                                <div style="position:absolute;left:-9999px;" aria-hidden="true"><label for="empresa">No llenar</label><input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
-                                                                <div class="sc_form_field sc_form_field_text sc_form_field_name">
-                                                                    <input id="sc_form_nombres" type="text" name="nombres" placeholder="Nombres *" aria-required="true" required>
-                                                                </div>
-                                                                <div class="sc_form_field sc_form_field_text sc_form_field_name">
-                                                                    <input id="sc_form_apellidos" type="text" name="apellidos" placeholder="Apellidos *" aria-required="true" required>
-                                                                </div>
-                                                                <div class="sc_form_field sc_form_field_text sc_form_field_email">
-                                                                    <input id="sc_form_email" type="email" name="email" placeholder="Correo electrónico *" aria-required="true" required>
-                                                                </div>
-                                                                <div class="sc_form_field sc_form_field_text sc_form_field_phone">
-                                                                    <input id="sc_form_telefono" type="text" name="telefono" placeholder="Teléfono *" aria-required="true" required>
-                                                                </div>
-                                                                <div class="sc_form_field sc_form_field_textarea">
-                                                                    <textarea id="sc_form_mensaje" name="mensaje" placeholder="Mensaje *" aria-required="true" required></textarea>
-                                                                </div>
-                                                                <div class="sc_form_field sc_form_field_button">
-                                                                    <button type="submit" class="sc_button sc_button_square sc_button_style_filled sc_button_size_large">Enviar mensaje</button>
-                                                                </div>
-                                                            </form>
-                                                        </div>
-                                                    </div>
+                                                <div class="gamar-form-field">
+                                                    <label for="sc_form_apellidos">Apellidos <span class="req">*</span></label>
+                                                    <input id="sc_form_apellidos" type="text" name="apellidos" placeholder="Ej. Rodríguez" required>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="vc_row-full-width"></div>
-                            <div class="vc_row wpb_row vc_row-fluid">
-                                <div class="wpb_column vc_column_container vc_col-sm-12">
-                                    <div class="vc_column-inner ">
-                                        <div class="wpb_wrapper">
-                                            <div class="columns_wrap sc_columns columns_nofluid sc_columns_count_3 margin_top_huge margin_bottom_huge">
-                                                <div class="column-1_3 sc_column_item sc_column_item_1 odd first centext">
-                                                    <div class="sc_section section_style_bordered_section">
-                                                        <div class="sc_section_inner">
-                                                            <div class="sc_section_content_wrap">
-                                                                <h4 class="sc_title sc_title_regular sc_align_center">Dirección</h4>
-                                                                <span class="sc_highlight">Calle 11 A # 42B-60<br>Bogotá, Colombia</span>
-                                                                <div class="vc_empty_space h_42e">
-                                                                    <span class="vc_empty_space_inner"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                            <div class="gamar-form-row">
+                                                <div class="gamar-form-field">
+                                                    <label for="sc_form_email">Correo electrónico <span class="req">*</span></label>
+                                                    <input id="sc_form_email" type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
                                                 </div>
-                                                <div class="column-1_3 sc_column_item sc_column_item_2 even centext">
-                                                    <div class="sc_section section_style_bordered_section">
-                                                        <div class="sc_section_inner">
-                                                            <div class="sc_section_content_wrap">
-                                                                <h4 class="sc_title sc_title_regular sc_align_center">Teléfono</h4>
-                                                                <span class="sc_highlight">(57) 310 293 10 16</span>
-                                                                <div class="vc_empty_space h_42e">
-                                                                    <span class="vc_empty_space_inner"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="column-1_3 sc_column_item sc_column_item_3 odd centext">
-                                                    <div class="sc_section section_style_bordered_section">
-                                                        <div class="sc_section_inner">
-                                                            <div class="sc_section_content_wrap">
-                                                                <h4 class="sc_title sc_title_regular sc_align_center">Correo</h4>
-                                                                <span class="sc_highlight">pqrs@alimentosgamar.com</span>
-                                                                <div class="vc_empty_space h_42e">
-                                                                    <span class="vc_empty_space_inner"></span>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                <div class="gamar-form-field">
+                                                    <label for="sc_form_telefono">Teléfono <span class="req">*</span></label>
+                                                    <input id="sc_form_telefono" type="tel" name="telefono" placeholder="Ej. 310 123 4567" required>
                                                 </div>
                                             </div>
+                                            <div class="gamar-form-field">
+                                                <label for="sc_form_mensaje">Mensaje <span class="req">*</span></label>
+                                                <textarea id="sc_form_mensaje" name="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+                                            </div>
+                                            <div class="gamar-form-submit">
+                                                <button type="submit">Enviar mensaje</button>
+                                            </div>
+                                            <p class="gamar-form-note">Los campos marcados con <span style="color:#ea8200">*</span> son obligatorios. Responderemos en horario laboral.</p>
+                                        </form>
+                                    </div>
+
+                                    <!-- MAPA + INFO -->
+                                    <div class="gamar-card gamar-map-card">
+                                        <div class="gamar-map-wrap">
+                                            <iframe
+                                                src="https://www.google.com/maps?q=Calle%2011A%20%2342B-60,%20Bogot%C3%A1,%20Colombia&z=17&output=embed"
+                                                title="Ubicación Alimentos Gamar - Calle 11A #42B-60, Bogotá"
+                                                loading="lazy"
+                                                allowfullscreen
+                                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                        </div>
+                                        <div class="gamar-map-info">
+                                            <h3>Visítanos o llámanos</h3>
+                                            <div class="gamar-map-row">
+                                                <div class="gamar-map-icon"><span class="icon-location-1"></span></div>
+                                                <div class="gamar-map-text">
+                                                    <strong>Oficina principal</strong>
+                                                    <a href="https://www.google.com/maps/dir/?api=1&destination=Calle%2011A%20%2342B-60%2C%20Bogot%C3%A1%2C%20Colombia" target="_blank" rel="noopener">Calle 11 A # 42B-60, Bogotá, Colombia</a>
+                                                </div>
+                                            </div>
+                                            <div class="gamar-map-row">
+                                                <div class="gamar-map-icon"><span class="icon-phone-1"></span></div>
+                                                <div class="gamar-map-text">
+                                                    <strong>Teléfonos</strong>
+                                                    <a href="tel:+573102931016">(57) 310 293 10 16</a> · <a href="tel:+576018418416">601 841 84 16</a>
+                                                </div>
+                                            </div>
+                                            <div class="gamar-map-row">
+                                                <div class="gamar-map-icon"><span class="icon-mail"></span></div>
+                                                <div class="gamar-map-text">
+                                                    <strong>Correo</strong>
+                                                    <a href="mailto:pqrs@alimentosgamar.com">pqrs@alimentosgamar.com</a>
+                                                </div>
+                                            </div>
+                                            <div class="gamar-map-row">
+                                                <div class="gamar-map-icon"><span class="icon-clock-1"></span></div>
+                                                <div class="gamar-map-text">
+                                                    <strong>Horario</strong>
+                                                    Lunes a sábado, 7:30 am - 5:30 pm
+                                                </div>
+                                            </div>
+                                            <a class="gamar-map-cta" href="https://wa.me/573102931016" target="_blank" rel="noopener">
+                                                <span class="icon-comment"></span> Escríbenos por WhatsApp
+                                            </a>
                                         </div>
                                     </div>
+
                                 </div>
-                            </div>
+                            </section>
 
                         </section>
                     </article>
